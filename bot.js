@@ -23,19 +23,19 @@ bot.catch((err, ctx) => {
 });
 
 // Register commands
-require('./commands/start')(bot);
-require('./commands/menu')(bot);
-require('./commands/product')(bot);
-require('./commands/nap')(bot);
-require('./commands/checkpay')(bot);
-require('./commands/support')(bot);
-require('./commands/myid')(bot);
+require('./start')(bot);
+require('./menu')(bot);
+require('./product')(bot);
+require('./nap')(bot);
+require('./checkpay')(bot);
+require('./support')(bot);
+require('./myid')(bot);
 
 // Register handlers
-require('./handlers/productSelect')(bot);
-require('./handlers/quantitySelect')(bot);
-require('./handlers/paymentConfirm')(bot);
-require('./handlers/adminActions')(bot);
+require('./productSelect')(bot);
+require('./quantitySelect')(bot);
+require('./paymentConfirm')(bot);
+require('./adminActions')(bot);
 
 // Set bot commands for menu
 bot.telegram.setMyCommands([
@@ -56,7 +56,7 @@ bot.launch()
         console.log(`🏦 Bank: ${config.BANK.NAME} - ${config.BANK.ACCOUNT}`);
 
         // Start Google Sheet auto-sync
-        const { startAutoSync } = require('./services/sheetSync');
+        const { startAutoSync } = require('./sheetSync');
         startAutoSync();
     })
     .catch((err) => {
